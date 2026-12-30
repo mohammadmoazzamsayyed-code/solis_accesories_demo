@@ -473,10 +473,42 @@ footer {
 }
 
 @media (max-width: 700px) {
-  .navbar nav {
-    display: none;
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 5%;
   }
+
+  .navbar nav {
+    display: flex;
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #ede8df;
+    overflow-x: auto;
+  }
+
+  .navbar nav a {
+    margin: 0;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .btn-nav {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    padding: 72px 6%;
+  }
+
   .hero h1 {
-    font-size: 2.2rem;
+    font-size: 2.1rem;
   }
 }
+```[cite: 6]
+
+Ab **LUMIÈRE.** ka CSS bhej de — bas ek aur bacha hai.
