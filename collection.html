@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection — SOLIS.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">SOLIS.</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="btn-nav cart-trigger" onclick="toggleCart()">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <section class="products catalog-page">
+    <span class="tag dark-tag">FULL CATALOG</span>
+    <h2>Accessories Edit</h2>
+    <p class="subtitle">Search pieces, build your cart, and checkout directly on WhatsApp.</p>
+
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="product-search"
+        class="search-input"
+        placeholder="Search accessories (e.g. hoops, chain, ring, watch)..."
+        onkeyup="filterProducts()"
+      />
+    </div>
+    <p id="no-results" class="no-results" style="display: none;">No accessories found matching your search.</p>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Sculpted Gold Hoops" />
+        <div class="card-info">
+          <h3>Sculpted Gold Hoops</h3>
+          <p class="price">₹699 <span class="old-price">₹1,099</span></p>
+          <button class="btn-card" onclick="addToCart('Sculpted Gold Hoops', 699)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Layered Herringbone Chain" />
+        <div class="card-info">
+          <h3>Layered Herringbone Chain</h3>
+          <p class="price">₹849 <span class="old-price">₹1,299</span></p>
+          <button class="btn-card" onclick="addToCart('Layered Herringbone Chain', 849)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Minimal Signet Ring" />
+        <div class="card-info">
+          <h3>Minimal Signet Ring</h3>
+          <p class="price">₹549 <span class="old-price">₹899</span></p>
+          <button class="btn-card" onclick="addToCart('Minimal Signet Ring', 549)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Classic Mesh Watch" />
+        <div class="card-info">
+          <h3>Classic Mesh Watch</h3>
+          <p class="price">₹1,499 <span class="old-price">₹2,199</span></p>
+          <button class="btn-card" onclick="addToCart('Classic Mesh Watch', 1499)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart()">Close</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="customer-form">
+        <input type="text" id="cust-name" class="form-input" placeholder="Full Name" />
+        <input type="tel" id="cust-phone" class="form-input" placeholder="Phone Number" />
+        <textarea id="cust-address" class="form-input" rows="2" placeholder="Full Delivery Address"></textarea>
+        <p id="form-error" class="form-error" style="display: none;">Please fill your name, phone, and address.</p>
+      </div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="btn-card" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+    </div>
+  </div>
+  <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+  <footer>
+    <p><strong>SOLIS.</strong> — Demo Storefront Website</p>
+    <p>Want a website like this for your jewellery or accessories brand? DM to get started.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
